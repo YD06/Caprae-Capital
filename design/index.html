@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MergeLane — Buyer/Seller Platform Prototype</title>
+    <meta name="description" content="Design prototype for a buyer/seller acquisitions platform with onboarding, discovery, profiles, and deal room workflows." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app-root" class="app-root">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="sidebar__brand">
+          <div class="brand__logo" aria-hidden="true">⚡</div>
+          <div class="brand__text">
+            <div class="brand__title">MergeLane</div>
+            <div class="brand__subtitle">Acquisitions, modernized</div>
+          </div>
+        </div>
+        <nav class="sidebar__nav" aria-label="Primary">
+          <div class="nav__group">
+            <div class="nav__label">Get Started</div>
+            <button class="nav__item is-active" data-screen-target="welcome">
+              <span class="nav__icon">🏠</span>
+              <span>Welcome</span>
+            </button>
+            <button class="nav__item" data-screen-target="onboarding-role">
+              <span class="nav__icon">✨</span>
+              <span>Onboarding</span>
+            </button>
+          </div>
+          <div class="nav__group">
+            <div class="nav__label">Explore</div>
+            <button class="nav__item" data-screen-target="seller-discover">
+              <span class="nav__icon">🧭</span>
+              <span>Discover Buyers</span>
+              <span class="nav__pill">Seller</span>
+            </button>
+            <button class="nav__item" data-screen-target="buyer-discover">
+              <span class="nav__icon">🔎</span>
+              <span>Browse Deals</span>
+              <span class="nav__pill">Buyer</span>
+            </button>
+            <button class="nav__item" data-screen-target="buyer-profile">
+              <span class="nav__icon">🪪</span>
+              <span>Buyer Profile</span>
+            </button>
+          </div>
+          <div class="nav__group">
+            <div class="nav__label">Deal Rooms</div>
+            <button class="nav__item" data-screen-target="deal-room">
+              <span class="nav__icon">🏗️</span>
+              <span>Acquisition Flow</span>
+            </button>
+            <button class="nav__item" data-screen-target="messages">
+              <span class="nav__icon">💬</span>
+              <span>Messages</span>
+              <span class="nav__badge">3</span>
+            </button>
+            <button class="nav__item" data-screen-target="tasks">
+              <span class="nav__icon">✅</span>
+              <span>Tasks</span>
+              <span class="nav__badge is-soft">7</span>
+            </button>
+            <button class="nav__item" data-screen-target="data-room">
+              <span class="nav__icon">🗂️</span>
+              <span>Data Room</span>
+            </button>
+            <button class="nav__item" data-screen-target="analytics">
+              <span class="nav__icon">📊</span>
+              <span>Analytics</span>
+            </button>
+          </div>
+          <div class="nav__group">
+            <div class="nav__label">Account</div>
+            <button class="nav__item" data-screen-target="profile">
+              <span class="nav__icon">👤</span>
+              <span>Profile</span>
+            </button>
+            <button class="nav__item" data-screen-target="settings">
+              <span class="nav__icon">⚙️</span>
+              <span>Settings</span>
+            </button>
+            <button class="nav__item" data-screen-target="support">
+              <span class="nav__icon">🆘</span>
+              <span>Support</span>
+            </button>
+          </div>
+        </nav>
+        <div class="sidebar__footer">
+          <button id="print-pdf" class="button button--ghost button--block">Print to PDF</button>
+          <div class="user-mini">
+            <div class="user-mini__avatar">DK</div>
+            <div class="user-mini__meta">
+              <div class="user-mini__name">Dana Kim</div>
+              <div class="user-mini__role">Seller</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Area -->
+      <main class="main">
+        <!-- Topbar -->
+        <header class="topbar">
+          <div class="topbar__search">
+            <span class="topbar__icon">🔍</span>
+            <input class="topbar__input" placeholder="Search buyers, deals, tasks, docs…" />
+          </div>
+          <div class="topbar__actions">
+            <button class="button button--soft">New Deal Room</button>
+            <button class="button button--primary">Upload Docs</button>
+          </div>
+        </header>
+
+        <section class="screen is-active" data-screen="welcome">
+          <div class="hero">
+            <div class="hero__content">
+              <h1>Welcome to MergeLane</h1>
+              <p>An approachable platform for buyers and sellers to match and close acquisitions with confidence.</p>
+              <div class="hero__cta">
+                <button class="button button--primary" data-screen-target="onboarding-role">Start Onboarding</button>
+                <button class="button button--ghost" data-screen-target="seller-discover">Preview Buyer Cards</button>
+              </div>
+            </div>
+            <div class="hero__art" aria-hidden="true">
+              <div class="art art--1"></div>
+              <div class="art art--2"></div>
+              <div class="art art--3"></div>
+            </div>
+          </div>
+
+          <div class="cards-grid">
+            <div class="card">
+              <div class="card__header">
+                <span class="chip chip--mint">Approachable</span>
+                <h3>Soft colors, rounded edges</h3>
+              </div>
+              <p>We reduce friction with friendly visuals and clear calls to action.</p>
+            </div>
+            <div class="card">
+              <div class="card__header">
+                <span class="chip chip--sky">AI-assisted</span>
+                <h3>Summaries, risks, and templates</h3>
+              </div>
+              <p>AI helps analyze documents, flag risks, and draft IOIs/LOIs, keeping momentum.</p>
+            </div>
+            <div class="card">
+              <div class="card__header">
+                <span class="chip chip--lavender">Guided</span>
+                <h3>Step-by-step acquisition workflow</h3>
+              </div>
+              <p>Visual milestones, owners, and deadlines accelerate deal completion.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Onboarding: Role selection -->
+        <section class="screen" data-screen="onboarding-role">
+          <div class="onboarding">
+            <div class="onboarding__header">
+              <h2>Let’s tailor your experience</h2>
+              <p>Choose your role to begin a short onboarding (2–3 minutes).</p>
+            </div>
+            <div class="role-select">
+              <button class="role-card" data-screen-target="onboarding-buyer">
+                <div class="role-card__icon">🧑‍💼</div>
+                <div class="role-card__title">I’m a Buyer</div>
+                <div class="role-card__desc">Define your thesis, check size, and timeline.</div>
+              </button>
+              <button class="role-card" data-screen-target="onboarding-seller">
+                <div class="role-card__icon">🏪</div>
+                <div class="role-card__title">I’m a Seller</div>
+                <div class="role-card__desc">Describe your business and ideal exit.</div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Onboarding: Buyer Questionnaire -->
+        <section class="screen" data-screen="onboarding-buyer">
+          <div class="onboarding">
+            <div class="onboarding__progress">
+              <div class="progress">
+                <div class="progress__bar" style="width: 25%"></div>
+              </div>
+              <div class="progress__meta">Step 1 of 4 • Buyer Onboarding</div>
+            </div>
+            <div class="onboarding__content">
+              <div class="question">
+                <label class="question__label">Your acquisition style</label>
+                <div class="chips">
+                  <button class="chip chip--selectable is-selected">Operator-led</button>
+                  <button class="chip chip--selectable">Independent sponsor</button>
+                  <button class="chip chip--selectable">PE platform</button>
+                  <button class="chip chip--selectable">Strategic</button>
+                </div>
+              </div>
+              <div class="question">
+                <label class="question__label">Target industries</label>
+                <input class="input" placeholder="e.g., HVAC, vertical SaaS, pet services" />
+                <div class="hint">Tip: we’ll use this to identify fit and compute an AI “thesis alignment” score.</div>
+              </div>
+              <div class="question">
+                <label class="question__label">Check size</label>
+                <div class="range">
+                  <input type="range" min="0" max="100" value="40" />
+                  <div class="range__labels"><span>$500K</span><span>$100M+</span></div>
+                </div>
+              </div>
+              <div class="question">
+                <label class="question__label">Proof of funds</label>
+                <div class="upload">
+                  <div class="upload__drop">Drop bank letter or custodian statement here</div>
+                  <button class="button button--soft">Upload</button>
+                  <span class="chip chip--soft chip--mint">Private</span>
+                </div>
+              </div>
+            </div>
+            <div class="onboarding__footer">
+              <button class="button button--ghost" data-screen-target="onboarding-role">Back</button>
+              <button class="button button--primary" data-screen-target="onboarding-buyer-2">Continue</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="onboarding-buyer-2">
+          <div class="onboarding">
+            <div class="onboarding__progress">
+              <div class="progress">
+                <div class="progress__bar" style="width: 50%"></div>
+              </div>
+              <div class="progress__meta">Step 2 of 4 • Buyer Onboarding</div>
+            </div>
+            <div class="onboarding__content">
+              <div class="question">
+                <label class="question__label">Time to LOI</label>
+                <div class="segmented">
+                  <button class="segmented__item is-selected">< 2 weeks</button>
+                  <button class="segmented__item">2–4 weeks</button>
+                  <button class="segmented__item">> 1 month</button>
+                </div>
+              </div>
+              <div class="question">
+                <label class="question__label">Diligence stack</label>
+                <div class="checkboxes">
+                  <label><input type="checkbox" checked /> Financial</label>
+                  <label><input type="checkbox" checked /> Legal</label>
+                  <label><input type="checkbox" /> Commercial</label>
+                  <label><input type="checkbox" /> Technical</label>
+                </div>
+              </div>
+              <div class="question">
+                <label class="question__label">Operating footprint</label>
+                <input class="input" placeholder="e.g., Remote-friendly, multi-site rollup, US Southeast focus" />
+              </div>
+            </div>
+            <div class="onboarding__footer">
+              <button class="button button--ghost" data-screen-target="onboarding-buyer">Back</button>
+              <button class="button button--primary" data-screen-target="onboarding-buyer-3">Continue</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="onboarding-buyer-3">
+          <div class="onboarding">
+            <div class="onboarding__progress">
+              <div class="progress">
+                <div class="progress__bar" style="width: 75%"></div>
+              </div>
+              <div class="progress__meta">Step 3 of 4 • Buyer Onboarding</div>
+            </div>
+            <div class="onboarding__content">
+              <div class="question">
+                <label class="question__label">Your thesis statement</label>
+                <textarea class="textarea" rows="5" placeholder="In 2–3 sentences, describe your thesis and what makes you a great buyer for the right seller."></textarea>
+                <div class="hint">AI will generate a 1-sentence card summary and compute fit scores for sellers.</div>
+              </div>
+              <div class="question">
+                <label class="question__label">Team and advisors</label>
+                <input class="input" placeholder="e.g., CFO advisor: Smith & Co; Legal: Maple LLP; Ops partner: Jane Doe" />
+              </div>
+            </div>
+            <div class="onboarding__footer">
+              <button class="button button--ghost" data-screen-target="onboarding-buyer-2">Back</button>
+              <button class="button button--primary" data-screen-target="onboarding-buyer-4">Continue</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="onboarding-buyer-4">
+          <div class="onboarding">
+            <div class="onboarding__progress">
+              <div class="progress">
+                <div class="progress__bar" style="width: 100%"></div>
+              </div>
+              <div class="progress__meta">Step 4 of 4 • Buyer Onboarding</div>
+            </div>
+            <div class="onboarding__content">
+              <div class="summary">
+                <h3>Review</h3>
+                <ul class="summary__list">
+                  <li><strong>Style</strong>: Operator-led</li>
+                  <li><strong>Check size</strong>: $2M–$10M</li>
+                  <li><strong>Industries</strong>: HVAC, vertical SaaS</li>
+                  <li><strong>Time to LOI</strong>: < 2 weeks</li>
+                  <li><strong>Proof of funds</strong>: Uploaded</li>
+                </ul>
+              </div>
+              <div class="question">
+                <label class="question__label">Visibility</label>
+                <div class="checkboxes">
+                  <label><input type="checkbox" checked /> Show anonymous until matched</label>
+                  <label><input type="checkbox" checked /> Display proof-of-funds badge</label>
+                </div>
+              </div>
+            </div>
+            <div class="onboarding__footer">
+              <button class="button button--ghost" data-screen-target="onboarding-buyer-3">Back</button>
+              <button class="button button--success" data-screen-target="buyer-profile">Finish</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Onboarding: Seller Questionnaire -->
+        <section class="screen" data-screen="onboarding-seller">
+          <div class="onboarding">
+            <div class="onboarding__progress">
+              <div class="progress">
+                <div class="progress__bar" style="width: 33%"></div>
+              </div>
+              <div class="progress__meta">Step 1 of 3 • Seller Onboarding</div>
+            </div>
+            <div class="onboarding__content">
+              <div class="question">
+                <label class="question__label">Business snapshot</label>
+                <input class="input" placeholder="Name, city, industry (kept private until match)" />
+              </div>
+              <div class="question">
+                <label class="question__label">Revenue & margin</label>
+                <div class="grid grid--2">
+                  <input class="input" placeholder="TTM Revenue" />
+                  <input class="input" placeholder="EBITDA margin %" />
+                </div>
+              </div>
+              <div class="question">
+                <label class="question__label">Seller goals</label>
+                <div class="chips">
+                  <button class="chip chip--selectable is-selected">Full exit</button>
+                  <button class="chip chip--selectable">Majority recap</button>
+                  <button class="chip chip--selectable">Minority growth</button>
+                </div>
+              </div>
+            </div>
+            <div class="onboarding__footer">
+              <button class="button button--ghost" data-screen-target="onboarding-role">Back</button>
+              <button class="button button--primary" data-screen-target="onboarding-seller-2">Continue</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="onboarding-seller-2">
+          <div class="onboarding">
+            <div class="onboarding__progress">
+              <div class="progress">
+                <div class="progress__bar" style="width: 66%"></div>
+              </div>
+              <div class="progress__meta">Step 2 of 3 • Seller Onboarding</div>
+            </div>
+            <div class="onboarding__content">
+              <div class="question">
+                <label class="question__label">Ideal buyer</label>
+                <div class="chips">
+                  <button class="chip chip--selectable is-selected">Operator</button>
+                  <button class="chip chip--selectable">Strategic</button>
+                  <button class="chip chip--selectable">PE</button>
+                </div>
+              </div>
+              <div class="question">
+                <label class="question__label">Transition preferences</label>
+                <div class="segmented">
+                  <button class="segmented__item is-selected">Quick (< 3 months)</button>
+                  <button class="segmented__item">Gradual (3–12 months)</button>
+                  <button class="segmented__item">Long-term role</button>
+                </div>
+              </div>
+              <div class="question">
+                <label class="question__label">Non-negotiables</label>
+                <input class="input" placeholder="e.g., Keep team, keep brand, no relocation" />
+              </div>
+            </div>
+            <div class="onboarding__footer">
+              <button class="button button--ghost" data-screen-target="onboarding-seller">Back</button>
+              <button class="button button--primary" data-screen-target="onboarding-seller-3">Continue</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="onboarding-seller-3">
+          <div class="onboarding">
+            <div class="onboarding__progress">
+              <div class="progress">
+                <div class="progress__bar" style="width: 100%"></div>
+              </div>
+              <div class="progress__meta">Step 3 of 3 • Seller Onboarding</div>
+            </div>
+            <div class="onboarding__content">
+              <div class="summary">
+                <h3>Review</h3>
+                <ul class="summary__list">
+                  <li><strong>Goal</strong>: Majority recap</li>
+                  <li><strong>Transition</strong>: Quick</li>
+                  <li><strong>Non-negotiables</strong>: Keep brand, team</li>
+                </ul>
+              </div>
+              <div class="question">
+                <label class="question__label">Privacy</label>
+                <div class="checkboxes">
+                  <label><input type="checkbox" checked /> Anonymous listing until match</label>
+                  <label><input type="checkbox" checked /> AI redacts PII from uploads</label>
+                </div>
+              </div>
+            </div>
+            <div class="onboarding__footer">
+              <button class="button button--ghost" data-screen-target="onboarding-seller-2">Back</button>
+              <button class="button button--success" data-screen-target="seller-discover">Finish</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Seller Discover: Buyer Cards -->
+        <section class="screen" data-screen="seller-discover">
+          <div class="section-header">
+            <h2>Discover Buyers</h2>
+            <div class="section-actions">
+              <div class="filters">
+                <button class="chip chip--soft">All</button>
+                <button class="chip chip--soft is-selected">High Fit</button>
+                <button class="chip chip--soft">Fast Close</button>
+                <button class="chip chip--soft">Proof Verified</button>
+              </div>
+              <div class="input-wrap">
+                <span>Sort:</span>
+                <select class="select">
+                  <option>Fit score</option>
+                  <option>Time to LOI</option>
+                  <option>Track record</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="cards-grid cards-grid--buyers">
+            <!-- Buyer Card 1 -->
+            <article class="buyer-card" data-screen-target="buyer-profile">
+              <div class="buyer-card__top">
+                <div class="avatar">OP</div>
+                <div class="buyer-card__meta">
+                  <div class="buyer-card__name">OakPoint Operators</div>
+                  <div class="buyer-card__sub">Independent Sponsor • 4 closes</div>
+                </div>
+                <div class="buyer-card__score">
+                  <div class="score">92</div>
+                  <div class="score__label">Fit</div>
+                </div>
+              </div>
+              <div class="buyer-card__badges">
+                <span class="chip chip--mint">Proof verified</span>
+                <span class="chip chip--sky">LOI < 2w</span>
+                <span class="chip chip--lavender">Hands-on ops</span>
+              </div>
+              <ul class="buyer-card__facts">
+                <li><strong>Check size</strong>: $2–8M</li>
+                <li><strong>Industries</strong>: HVAC, Home Services</li>
+                <li><strong>Geo</strong>: TX, FL, GA</li>
+                <li><strong>Structure</strong>: Majority</li>
+              </ul>
+              <div class="buyer-card__cta">
+                <button class="button button--success">Accept</button>
+                <button class="button button--ghost">Skip</button>
+                <button class="button button--soft" data-screen-target="buyer-profile">View</button>
+              </div>
+            </article>
+
+            <!-- Buyer Card 2 -->
+            <article class="buyer-card">
+              <div class="buyer-card__top">
+                <div class="avatar">NS</div>
+                <div class="buyer-card__meta">
+                  <div class="buyer-card__name">Northstar Capital</div>
+                  <div class="buyer-card__sub">PE Platform • 12 closes</div>
+                </div>
+                <div class="buyer-card__score">
+                  <div class="score">78</div>
+                  <div class="score__label">Fit</div>
+                </div>
+              </div>
+              <div class="buyer-card__badges">
+                <span class="chip chip--mint">Proof verified</span>
+                <span class="chip chip--peach">Responds < 24h</span>
+                <span class="chip chip--lavender">Buy & Build</span>
+              </div>
+              <ul class="buyer-card__facts">
+                <li><strong>Check size</strong>: $10–30M</li>
+                <li><strong>Industries</strong>: B2B SaaS, MSPs</li>
+                <li><strong>Geo</strong>: North America</li>
+                <li><strong>Structure</strong>: Majority/Platform</li>
+              </ul>
+              <div class="buyer-card__cta">
+                <button class="button button--success">Accept</button>
+                <button class="button button--ghost">Skip</button>
+                <button class="button button--soft" data-screen-target="buyer-profile">View</button>
+              </div>
+            </article>
+
+            <!-- Buyer Card 3 -->
+            <article class="buyer-card">
+              <div class="buyer-card__top">
+                <div class="avatar">SB</div>
+                <div class="buyer-card__meta">
+                  <div class="buyer-card__name">Silver Birch Holdings</div>
+                  <div class="buyer-card__sub">Strategic • 3 closes</div>
+                </div>
+                <div class="buyer-card__score">
+                  <div class="score">84</div>
+                  <div class="score__label">Fit</div>
+                </div>
+              </div>
+              <div class="buyer-card__badges">
+                <span class="chip chip--sky">LOI 2–4w</span>
+                <span class="chip chip--peach">Culture-first</span>
+              </div>
+              <ul class="buyer-card__facts">
+                <li><strong>Check size</strong>: $5–12M</li>
+                <li><strong>Industries</strong>: Specialty Manufacturing</li>
+                <li><strong>Geo</strong>: Midwest</li>
+                <li><strong>Structure</strong>: Majority/Minority</li>
+              </ul>
+              <div class="buyer-card__cta">
+                <button class="button button--success">Accept</button>
+                <button class="button button--ghost">Skip</button>
+                <button class="button button--soft" data-screen-target="buyer-profile">View</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Buyer Profile (expanded) -->
+        <section class="screen" data-screen="buyer-profile">
+          <div class="section-header">
+            <h2>Buyer Profile</h2>
+            <div class="section-actions">
+              <button class="button button--soft" data-screen-target="seller-discover">Back to Cards</button>
+              <button class="button button--primary">Share Profile</button>
+            </div>
+          </div>
+
+          <div class="profile">
+            <div class="profile__left">
+              <div class="profile__header">
+                <div class="avatar avatar--lg">OP</div>
+                <div>
+                  <h3>OakPoint Operators</h3>
+                  <p class="muted">Independent Sponsor • Austin, TX</p>
+                  <div class="badges">
+                    <span class="chip chip--mint">Proof Verified</span>
+                    <span class="chip chip--sky">LOI < 2w</span>
+                    <span class="chip chip--peach">Hands-on Ops</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="profile__grid">
+                <div class="panel">
+                  <h4>Snapshot</h4>
+                  <ul class="keyvals">
+                    <li><span>Check size</span><strong>$2–8M</strong></li>
+                    <li><span>Structure</span><strong>Majority</strong></li>
+                    <li><span>Industries</span><strong>HVAC, Home Services</strong></li>
+                    <li><span>Geo</span><strong>TX, FL, GA</strong></li>
+                    <li><span>Closes</span><strong>4</strong></li>
+                  </ul>
+                </div>
+                <div class="panel">
+                  <h4>Thesis</h4>
+                  <p>We acquire owner-operated home services companies in growth markets and improve technician retention and route density via software and local brand building.</p>
+                </div>
+                <div class="panel">
+                  <h4>Team</h4>
+                  <ul class="list">
+                    <li>Alex Chen — Principal</li>
+                    <li>Maria Lopez — Ops Partner</li>
+                    <li>Smith & Co — CFO Advisors</li>
+                  </ul>
+                </div>
+                <div class="panel">
+                  <h4>Track Record</h4>
+                  <ul class="list">
+                    <li>CoolAir HVAC (closed 2022) — +18% EBITDA YoY</li>
+                    <li>Sunshine Duct Cleaning (closed 2023) — +2 new markets</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="panel">
+                <h4>Seller-fit Signals</h4>
+                <div class="signals">
+                  <div class="signal is-good">92 Fit score</div>
+                  <div class="signal is-good">Responds < 12h</div>
+                  <div class="signal is-neutral">Prefers majority</div>
+                  <div class="signal is-caution">Limited minority interest</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile__right">
+              <div class="panel">
+                <h4>Actions</h4>
+                <div class="stack">
+                  <button class="button button--success">Accept Buyer</button>
+                  <button class="button button--soft">Request Intro Call</button>
+                  <button class="button button--ghost">Save for Later</button>
+                </div>
+              </div>
+              <div class="panel">
+                <h4>Compliance</h4>
+                <ul class="keyvals">
+                  <li><span>POF</span><strong>Verified</strong></li>
+                  <li><span>KYC</span><strong>Basic</strong></li>
+                  <li><span>NDA</span><strong>Not signed</strong></li>
+                </ul>
+              </div>
+              <div class="panel">
+                <h4>Contact</h4>
+                <p>alex@oakpointops.com</p>
+                <p>Austin, TX (CT)</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Deal Room Workflow -->
+        <section class="screen" data-screen="deal-room">
+          <div class="section-header">
+            <h2>Deal Room — Sunshine HVAC x OakPoint</h2>
+            <div class="section-actions">
+              <button class="button button--soft">Invite</button>
+              <button class="button button--primary">Open Data Room</button>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <div class="milestone is-done">
+              <div class="milestone__dot">✓</div>
+              <div class="milestone__content">
+                <div class="milestone__title">Match & Intro</div>
+                <div class="milestone__meta">AI-generated intro email sent • Owner: Seller</div>
+              </div>
+            </div>
+            <div class="milestone is-active">
+              <div class="milestone__dot">2</div>
+              <div class="milestone__content">
+                <div class="milestone__title">NDA & Info Pack</div>
+                <div class="milestone__meta">eSign via platform • Owner: Buyer</div>
+                <div class="milestone__panel">
+                  <div class="grid grid--2">
+                    <div>
+                      <h4>Tasks</h4>
+                      <ul class="tasks">
+                        <li><input type="checkbox" /> Send NDA (template)</li>
+                        <li><input type="checkbox" /> Upload CIM v1</li>
+                        <li><input type="checkbox" /> Share top-line P&L</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h4>AI Assistant</h4>
+                      <div class="ai-panel">
+                        <p><strong>Summary</strong>: NDA ready; suggest adding mutual non-solicit clause.</p>
+                        <p><strong>Next best step</strong>: Schedule intro call (30m) with calendaring link.</p>
+                        <div class="ai-actions">
+                          <button class="button button--soft">Draft email</button>
+                          <button class="button button--soft">Edit NDA</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone__dot">3</div>
+              <div class="milestone__content">
+                <div class="milestone__title">IOI</div>
+                <div class="milestone__meta">AI IOI generator • Owner: Buyer</div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone__dot">4</div>
+              <div class="milestone__content">
+                <div class="milestone__title">LOI</div>
+                <div class="milestone__meta">Term extraction & alignment checks • Owner: Buyer</div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone__dot">5</div>
+              <div class="milestone__content">
+                <div class="milestone__title">Diligence</div>
+                <div class="milestone__meta">Tracks: Financial, Legal, Commercial, Tech</div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone__dot">6</div>
+              <div class="milestone__content">
+                <div class="milestone__title">Definitive Agreements</div>
+                <div class="milestone__meta">APA/SPA • Redline assist</div>
+              </div>
+            </div>
+            <div class="milestone">
+              <div class="milestone__dot">7</div>
+              <div class="milestone__content">
+                <div class="milestone__title">Closing</div>
+                <div class="milestone__meta">Funds flow • Post-close checklist</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dealroom-grid">
+            <div class="panel">
+              <h4>Data Room</h4>
+              <ul class="list">
+                <li>01 Financials/</li>
+                <li>02 Legal/</li>
+                <li>03 Commercial/</li>
+                <li>04 HR/</li>
+              </ul>
+              <div class="upload">
+                <div class="upload__drop">Drop files • AI redacts PII</div>
+                <button class="button button--soft">Upload</button>
+              </div>
+            </div>
+            <div class="panel">
+              <h4>AI Document Analyzer</h4>
+              <div class="ai-panel">
+                <p><strong>Summary</strong>: 3-year P&L shows stable 22% EBITDA; seasonal dip in Q1.</p>
+                <p><strong>Risks</strong>: Top customer concentration 34% (flag).</p>
+                <p><strong>Questions</strong>: Provide AR aging detail; clarify warranty accruals.</p>
+                <div class="ai-actions">
+                  <button class="button button--soft">Generate diligence requests</button>
+                  <button class="button button--soft">Explain variance</button>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <h4>Q&A</h4>
+              <div class="qa">
+                <div class="qa__item">
+                  <div class="qa__q">Q: Can you share customer churn by cohort?</div>
+                  <div class="qa__a">A: Uploading report in 02 Commercial/Churn.xlsx</div>
+                </div>
+                <div class="qa__item">
+                  <div class="qa__q">Q: Clarify revenue recognition policy.</div>
+                  <div class="qa__a is-pending">A: Pending</div>
+                </div>
+                <div class="qa__composer">
+                  <input class="input" placeholder="Ask a question…" />
+                  <button class="button button--primary">Send</button>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <h4>Tasks</h4>
+              <ul class="tasks">
+                <li><input type="checkbox" checked /> Sign NDA</li>
+                <li><input type="checkbox" /> Share CIM</li>
+                <li><input type="checkbox" /> Schedule intro call</li>
+                <li><input type="checkbox" /> Upload P&L detail</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Buyer Discover (stub) -->
+        <section class="screen" data-screen="buyer-discover">
+          <div class="section-header">
+            <h2>Browse Deals (Buyer)</h2>
+            <div class="section-actions">
+              <button class="button button--soft">Filters</button>
+              <button class="button button--primary">Saved</button>
+            </div>
+          </div>
+          <div class="empty">
+            <div class="empty__icon">🔍</div>
+            <h3>Buyer browsing feed (stub)</h3>
+            <p>Focus is on reversed model—sellers initiate. This feed exists for discovery.</p>
+          </div>
+        </section>
+
+        <!-- Messaging (stub) -->
+        <section class="screen" data-screen="messages">
+          <div class="section-header">
+            <h2>Messages</h2>
+          </div>
+          <div class="chat">
+            <div class="chat__sidebar">
+              <div class="chat__thread is-active">
+                <div class="avatar">OP</div>
+                <div class="chat__meta">
+                  <div class="chat__name">OakPoint</div>
+                  <div class="chat__sub">Draft IOI</div>
+                </div>
+              </div>
+              <div class="chat__thread">
+                <div class="avatar">NS</div>
+                <div class="chat__meta">
+                  <div class="chat__name">Northstar</div>
+                  <div class="chat__sub">NDA signed</div>
+                </div>
+              </div>
+            </div>
+            <div class="chat__main">
+              <div class="chat__log">
+                <div class="msg">
+                  <div class="msg__author">Alex (Buyer)</div>
+                  <div class="msg__text">Sharing IOI draft shortly.</div>
+                </div>
+                <div class="msg is-ai">
+                  <div class="msg__author">AI</div>
+                  <div class="msg__text">I can draft an IOI based on the CIM and target metrics. Generate?</div>
+                </div>
+              </div>
+              <div class="chat__composer">
+                <input class="input" placeholder="Type a message…" />
+                <button class="button button--primary">Send</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tasks (stub) -->
+        <section class="screen" data-screen="tasks">
+          <div class="section-header">
+            <h2>Tasks</h2>
+            <div class="section-actions">
+              <button class="button button--soft">My Tasks</button>
+              <button class="button button--primary">All</button>
+            </div>
+          </div>
+          <ul class="tasks tasks--lg">
+            <li><input type="checkbox" /> Upload Q2 P&L</li>
+            <li><input type="checkbox" /> Review NDA redlines</li>
+            <li><input type="checkbox" /> Schedule site visit</li>
+          </ul>
+        </section>
+
+        <!-- Data Room (stub) -->
+        <section class="screen" data-screen="data-room">
+          <div class="section-header">
+            <h2>Data Room</h2>
+            <div class="section-actions">
+              <button class="button button--soft">Permissions</button>
+              <button class="button button--primary">Upload</button>
+            </div>
+          </div>
+          <div class="empty">
+            <div class="empty__icon">🗂️</div>
+            <h3>Organized folders with AI redaction and OCR</h3>
+            <p>Upload files to have them summarized and indexed for Q&A.</p>
+          </div>
+        </section>
+
+        <!-- Analytics (stub) -->
+        <section class="screen" data-screen="analytics">
+          <div class="section-header">
+            <h2>Analytics</h2>
+          </div>
+          <div class="grid grid--3">
+            <div class="panel">
+              <h4>Deal Velocity</h4>
+              <p>Median time to LOI: 16 days</p>
+            </div>
+            <div class="panel">
+              <h4>Response Time</h4>
+              <p>Avg first response: 9 hours</p>
+            </div>
+            <div class="panel">
+              <h4>AI Adoption</h4>
+              <p>Docs analyzed this month: 27</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Profile (stub) -->
+        <section class="screen" data-screen="profile">
+          <div class="section-header">
+            <h2>Profile</h2>
+          </div>
+          <div class="grid grid--2">
+            <div class="panel">
+              <h4>Public Profile</h4>
+              <input class="input" placeholder="Display name" />
+              <input class="input" placeholder="Headline" />
+              <textarea class="textarea" placeholder="Bio"></textarea>
+              <button class="button button--primary">Save</button>
+            </div>
+            <div class="panel">
+              <h4>Verification</h4>
+              <ul class="keyvals">
+                <li><span>Email</span><strong>Verified</strong></li>
+                <li><span>Phone</span><strong>Pending</strong></li>
+                <li><span>POF</span><strong>Uploaded</strong></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Settings (stub) -->
+        <section class="screen" data-screen="settings">
+          <div class="section-header">
+            <h2>Settings</h2>
+          </div>
+          <div class="grid grid--3">
+            <div class="panel">
+              <h4>Notifications</h4>
+              <label><input type="checkbox" checked /> Mentions</label>
+              <label><input type="checkbox" checked /> Task assignments</label>
+              <label><input type="checkbox" /> Weekly digest</label>
+            </div>
+            <div class="panel">
+              <h4>Privacy</h4>
+              <label><input type="checkbox" checked /> Anonymous until match</label>
+              <label><input type="checkbox" checked /> Redact PII on upload</label>
+            </div>
+            <div class="panel">
+              <h4>Integrations</h4>
+              <label><input type="checkbox" /> Google Drive</label>
+              <label><input type="checkbox" /> DocuSign</label>
+              <label><input type="checkbox" /> Calendly</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Support (stub) -->
+        <section class="screen" data-screen="support">
+          <div class="section-header">
+            <h2>Support</h2>
+          </div>
+          <div class="panel">
+            <h4>How can we help?</h4>
+            <p>Browse guides or contact support@mergelane.app</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
